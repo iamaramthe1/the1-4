@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE 4×4 | IMPERIA THE1</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0A0A;color:#D8D4CC;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:0;z-index:99;background:rgba(10,10,10,.97);border-bottom:1px solid #1F1F1F;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.ni{display:flex;min-width:max-content;padding:0 8px}
+.t{padding:10px 13px;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#444;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;outline:none;transition:color .25s,border-color .25s}
+.t.on{color:#C9A84C;border-bottom-color:#C9A84C}
+.t:hover{color:#888}
+.pbar{height:2px;background:#161616}
+.pfill{height:100%;background:linear-gradient(90deg,#8A6A2A,#C9A84C);transition:width .4s ease}
+.pg{display:none;animation:fadeIn .3s ease}
+.pg.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO — уменьшен в 2.5x */
+.hero{padding:12px 16px 10px;text-align:center;border-bottom:1px solid #1F1F1F;position:relative;overflow:hidden}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 100%,rgba(201,168,76,.05),transparent);pointer-events:none}
+.dn{font-size:7px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:#C9A84C;margin-bottom:3px}
+.dt{font-size:clamp(16px,3.5vw,22px);font-weight:900;font-style:italic;line-height:1;letter-spacing:-1px;color:#E8E4DC}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px}
+.badge{font-size:7px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 7px;border:1px solid #242424;border-radius:2px;color:#666;background:#111}
+.badge.gold{color:#C9A84C;border-color:rgba(201,168,76,.35);background:rgba(201,168,76,.06)}
+
+.sec{padding:0 12px 24px;max-width:760px;margin:0 auto}
+.blk{display:flex;align-items:center;gap:8px;padding:14px 0 7px}
+.bline{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.3),transparent)}
+.bl{font-size:7px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#555;white-space:nowrap}
+
+/* EXERCISE CARD — компактный */
+.ec{border:1px solid #1A1A1A;border-left:2px solid #C9A84C;margin-bottom:2px;overflow:hidden;background:#0F0F0F}
+.eh{padding:10px 12px 7px;display:flex;gap:10px;align-items:flex-start}
+.ei{font-size:20px;font-weight:900;font-style:italic;color:rgba(201,168,76,.1);flex-shrink:0;line-height:1;margin-top:1px;letter-spacing:-1px}
+.em{flex:1}
+.en{font-size:14px;font-weight:700;letter-spacing:.2px;margin-bottom:5px;color:#E0DCD4}
+.ps{display:flex;flex-wrap:wrap;gap:3px}
+.p{font-size:7px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;background:#161616;border:1px solid #222;color:#666;border-radius:2px}
+.p.hi{border-color:rgba(201,168,76,.3);color:#C9A84C;background:rgba(201,168,76,.05)}
+.ef{padding:0 12px 10px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+@media(max-width:380px){.ef{grid-template-columns:1fr}}
+.en2{padding:7px 9px;border:1px solid #161616;background:#0A0A0A}
+.el{font-size:6px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;color:#C9A84C}
+.et{font-size:10px;color:#5A5A5A;line-height:1.55}
+.done-wrap{display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer;user-select:none}
+.done-box{width:13px;height:13px;border:1px solid #2A2A2A;border-radius:2px;background:#111;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.done-box.checked{background:#C9A84C;border-color:#C9A84C}
+.done-box svg{display:none}
+.done-box.checked svg{display:block}
+.done-lbl{font-size:7px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#333;transition:color .2s}
+.done-box.checked+.done-lbl{color:#C9A84C}
+.mchip{display:inline-flex;align-items:center;gap:4px;font-size:7px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#555;margin-top:4px}
+.mdot{width:4px;height:4px;border-radius:50%;background:#C9A84C}
+
+/* ФИНИШЕР — компактный */
+.fin{margin:10px 0 0;padding:12px 14px;background:#0D0D0D;border:1px solid rgba(201,168,76,.12);position:relative;overflow:hidden}
+.fin::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#C9A84C,transparent)}
+.ft{font-size:7px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#C9A84C;margin-bottom:8px}
+.fi{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#555;padding:5px 0;border-bottom:1px solid #141414}
+.fi:last-child{border-bottom:none}
+.fn{color:#C9A84C;font-weight:700;font-size:10px;background:rgba(201,168,76,.07);padding:2px 6px;border:1px solid rgba(201,168,76,.2)}
+
+/* ОБЗОР — недельный план */
+.ws{display:flex;flex-direction:column;gap:2px;padding:12px}
+.wr{display:grid;grid-template-columns:46px 1fr;gap:6px;align-items:center}
+.wl{font-size:7px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#444;text-align:right}
+.wb{padding:10px 12px;border:1px solid #1A1A1A;border-left:2px solid #C9A84C;background:#0F0F0F;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .2s}
+.wb:hover{background:#131313}
+.wb.rest{border-left-color:#2A2A2A;background:#0D0D0D;cursor:default}
+.wn{font-size:12px;font-weight:700;letter-spacing:.2px;color:#D8D4CC}
+.wn.gold{color:#C9A84C}
+.wn.dim{color:#666}
+.wf{font-size:7px;color:#4A4A4A;letter-spacing:.8px;text-transform:uppercase;margin-top:2px}
+.dot3{display:flex;gap:3px}
+.d{width:4px;height:4px;border-radius:50%;background:#C9A84C;opacity:.2}
+.d.on{opacity:.7}
+
+/* ПРАВИЛА */
+.rc{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+@media(max-width:400px){.rc{grid-template-columns:1fr}}
+.rcard{padding:12px 14px;background:#0F0F0F;border:1px solid #1A1A1A;border-top:1px solid #C9A84C}
+.rl{font-size:7px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#C9A84C;margin-bottom:5px}
+.rv{font-size:11px;color:#555;line-height:1.6}
+.ibox{padding:13px 16px;background:#0D0D0D;border:1px solid rgba(201,168,76,.12);margin-top:2px}
+.ibox-t{font-size:7px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#C9A84C;margin-bottom:6px}
+.ibox-b{font-size:11px;color:#555;line-height:1.7}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="ni">
+    <button class="t on" onclick="show('ov',this,0)">Обзор</button>
+    <button class="t" onclick="show('ru',this,1)">Правила</button>
+    <button class="t" onclick="show('a1',this,2)">A1 · Ноги</button>
+    <button class="t" onclick="show('b1',this,3)">B1 · Спина</button>
+    <button class="t" onclick="show('a2',this,4)">A2 · Плечи</button>
+    <button class="t" onclick="show('b2',this,5)">B2 · Грудь</button>
+  </div>
+</nav>
+<div class="pbar"><div class="pfill" id="pbar" style="width:0%"></div></div>
+
+<!-- ОБЗОР -->
+<div id="ov" class="pg on">
+  <div style="padding:14px 16px 12px;text-align:center;border-bottom:1px solid #1F1F1F;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(201,168,76,.05),transparent);pointer-events:none"></div>
+    <div style="font-size:7px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:#C9A84C;margin-bottom:3px">IMPERIA THE1</div>
+    <div style="font-size:clamp(20px,4.5vw,30px);font-weight:900;font-style:italic;line-height:1;letter-spacing:-1px;color:#E8E4DC">THE 4×4</div>
+    <div style="font-size:11px;color:#666;margin-top:6px;letter-spacing:.3px;line-height:1.6">4 тренировки · 4 недели · 8-недельная периодизация<br><span style="color:#C9A84C;font-weight:700">by Aram The1</span></div>
+  </div>
+  <div class="ws">
+    <div class="wr">
+      <div class="wl">День 1</div>
+      <div class="wb" onclick="show('a1',document.querySelectorAll('.t')[2],2)">
+        <div><div class="wn gold">A1 — Тренировка</div><div class="wf">Ноги (приоритет) · Плечи · Бицепс</div></div>
+        <div class="dot3"><div class="d on"></div><div class="d on"></div><div class="d on"></div></div>
+      </div>
+    </div>
+    <div class="wr">
+      <div class="wl">День 2</div>
+      <div class="wb" onclick="show('b1',document.querySelectorAll('.t')[3],3)">
+        <div><div class="wn gold">B1 — Тренировка</div><div class="wf">Спина (приоритет) · Грудь · Трицепс</div></div>
+        <div class="dot3"><div class="d on"></div><div class="d on"></div><div class="d on"></div></div>
+      </div>
+    </div>
+    <div class="wr">
+      <div class="wl">День 3</div>
+      <div class="wb rest">
+        <div><div class="wn dim">Активный отдых</div><div class="wf">Лёгкое кардио / ходьба / растяжка</div></div>
+      </div>
+    </div>
+    <div class="wr">
+      <div class="wl">День 4</div>
+      <div class="wb" onclick="show('a2',document.querySelectorAll('.t')[4],4)">
+        <div><div class="wn gold">A2 — Тренировка</div><div class="wf">Плечи (приоритет) · Ноги · Бицепс</div></div>
+        <div class="dot3"><div class="d on"></div><div class="d on"></div><div class="d on"></div></div>
+      </div>
+    </div>
+    <div class="wr">
+      <div class="wl">День 5</div>
+      <div class="wb" onclick="show('b2',document.querySelectorAll('.t')[5],5)">
+        <div><div class="wn gold">B2 — Тренировка</div><div class="wf">Грудь (приоритет) · Спина · Трицепс</div></div>
+        <div class="dot3"><div class="d on"></div><div class="d on"></div><div class="d on"></div></div>
+      </div>
+    </div>
+    <div class="wr">
+      <div class="wl">День 6</div>
+      <div class="wb rest">
+        <div><div class="wn dim">Активный отдых</div><div class="wf">Лёгкое кардио / ходьба / растяжка</div></div>
+      </div>
+    </div>
+    <div class="wr">
+      <div class="wl">День 7</div>
+      <div class="wb rest">
+        <div><div class="wn" style="color:#3A3A3A">Восстановление</div><div class="wf">Подготовка к новому циклу</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:0 12px 24px">
+    <div class="ibox" style="text-align:center">
+      <div class="ibox-t">Периодизация</div>
+      <div class="ibox-b">Система рассчитана на <strong style="color:#AAA">8-недельный цикл</strong>.<br>Прогресс каждую неделю: <strong style="color:#AAA">+1–2 повторения или +3–5% веса</strong>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ПРАВИЛА -->
+<div id="ru" class="pg">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="dn">IMPERIA THE1</div>
+    <div class="dt">Общие <span style="color:#C9A84C">Правила</span></div>
+  </div>
+  <div style="padding:12px;max-width:760px;margin:0 auto 24px">
+    <div class="rc">
+      <div class="rcard"><div class="rl">RIR — Базовые</div><div class="rv"><strong style="color:#C0BBB0">1–2 повторения в запасе</strong><br>Можешь сделать 12 — остановись на 10.</div></div>
+      <div class="rcard"><div class="rl">RIR — Изоляция</div><div class="rv"><strong style="color:#C0BBB0">До 0 RIR</strong><br>Работай до полного отказа.</div></div>
+      <div class="rcard"><div class="rl">Отдых между подходами</div><div class="rv"><strong style="color:#C0BBB0">1–2 минуты</strong><br>По ощущениям.</div></div>
+      <div class="rcard"><div class="rl">Отдых между упражнениями</div><div class="rv"><strong style="color:#C0BBB0">2–3 минуты</strong><br>По ощущениям.</div></div>
+      <div class="rcard"><div class="rl">Темп · Базовые</div><div class="rv"><strong style="color:#C0BBB0">Контролируемо</strong><br>Особенно негативная фаза.</div></div>
+      <div class="rcard"><div class="rl">Темп · Изоляция</div><div class="rv"><strong style="color:#C0BBB0">2 – 1 – 2</strong><br>Вниз · Пауза · Вверх.</div></div>
+      <div class="rcard"><div class="rl">Прогрессия</div><div class="rv"><strong style="color:#C0BBB0">Каждую неделю</strong><br>+1–2 повтора или +3–5% веса.</div></div>
+      <div class="rcard"><div class="rl">Разминка</div><div class="rv"><strong style="color:#C0BBB0">5–8 минут</strong><br>+ 2–3 разминочных подхода.</div></div>
+    </div>
+    <div class="ibox" style="margin-top:3px">
+      <div class="ibox-t">Что такое RIR?</div>
+      <div class="ibox-b"><strong style="color:#C0BBB0">Reps in Reserve</strong> — повторения в запасе.<br><br>RIR = 2 → ты сделал 10 повторений, но мог бы сделать 12.</div>
+    </div>
+    <div class="ibox" style="margin-top:3px">
+      <div class="ibox-t">Принцип</div>
+      <div class="ibox-b">У каждого дня есть приоритетная группа мышц, но <strong style="color:#C0BBB0">всё тело получает нагрузку</strong>. Антагонисты работают парами — одна мышца отдыхает пока работает противоположная.</div>
+    </div>
+  </div>
+</div>
+
+<!-- A1 · НОГИ -->
+<div id="a1" class="pg">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="dn">День 1</div>
+    <div class="dt">Ноги <span style="color:#C9A84C">· Приоритет</span></div>
+    <div class="badges"><span class="badge gold">Ноги</span><span class="badge">Плечи</span><span class="badge">Бицепс</span></div>
+  </div>
+  <div class="sec">
+    <div class="blk"><div class="bl">Блок 1 · Ноги + Плечи</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">1A</div><div class="em">
+        <div class="en">Приседания со штангой</div>
+        <div class="ps"><span class="p hi">4 × 6–9</span><span class="p hi">RIR 1–2</span><span class="p">Отдых 1–2 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Квадрицепс · Ягодицы</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Техника</div><div class="et">Корпус напряжён, колени над носками, контроль глубины</div></div>
+        <div class="en2"><div class="el">Почему</div><div class="et">Максимальное механическое напряжение → главный драйвер роста</div></div>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="eh"><div class="ei">1B</div><div class="em">
+        <div class="en">Жим гантелей сидя</div>
+        <div class="ps"><span class="p hi">3–4 × 11</span><span class="p hi">RIR 1–2</span><span class="p">Отдых 90 с</span></div>
+        <div class="mchip"><div class="mdot"></div>Передняя дельта · Боковая дельта</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Техника</div><div class="et">Не прогибай поясницу, контролируй негативную фазу</div></div>
+        <div class="en2"><div class="el">Почему</div><div class="et">Антагонист к ногам → плотность без потери качества</div></div>
+      </div>
+    </div>
+    <div class="blk"><div class="bl">Блок 2 · Изоляция ног + Дельты</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">2A</div><div class="em">
+        <div class="en">Разгибания ног в тренажёре</div>
+        <div class="ps"><span class="p hi">3 × 11–14</span><span class="p hi">0–1 RIR</span><span class="p">Отдых ~1 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Квадрицепс</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Техника</div><div class="et">1 секунда паузы в точке пикового сокращения</div></div>
+        <div class="en2"><div class="el">Почему</div><div class="et">Финишер для квадрицепса после базового</div></div>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="eh"><div class="ei">2B</div><div class="em">
+        <div class="en">Разведения гантелей в стороны</div>
+        <div class="ps"><span class="p hi">3 × 11–14</span><span class="p">Отдых ~1 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Боковая дельта</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Техника</div><div class="et">Веди локтями, не раскачивай корпус</div></div>
+        <div class="en2"><div class="el">Почему</div><div class="et">Баланс дельт (передняя уже нагружена жимом)</div></div>
+      </div>
+    </div>
+    <div class="blk"><div class="bl">Блок 3 · Бицепс бедра + Бицепс</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">3A</div><div class="em">
+        <div class="en">Сгибания ног лёжа</div>
+        <div class="ps"><span class="p hi">3 × 11–14</span><span class="p">Отдых ~1 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Бицепс бедра</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Техника</div><div class="et">Таз прижат, без читинга</div></div>
+        <div class="en2"><div class="el">Почему</div><div class="et">Баланс квадрицепс ↔ бицепс бедра, защита колена</div></div>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="eh"><div class="ei">3B</div><div class="em">
+        <div class="en">Подъём на бицепс — EZ гриф</div>
+        <div class="ps"><span class="p hi">3–4 × 8–11</span><span class="p">Отдых ~1 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Бицепс</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Техника</div><div class="et">Локти зафиксированы, контроль на опускании</div></div>
+        <div class="en2"><div class="el">Почему</div><div class="et">Малые группы в конце — не мешают базовым</div></div>
+      </div>
+    </div>
+    <div class="fin">
+      <div class="ft">Финишер (опционально)</div>
+      <div class="fi"><span>Скручивания или Планка</span><span class="fn">3×15–20</span></div>
+      <div class="fi"><span>Запрыгивания на тумбу</span><span class="fn">2–3×8</span></div>
+      <div class="fi"><span>Ротации плеч</span><span class="fn">2×15–20</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- B1 · СПИНА -->
+<div id="b1" class="pg">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="dn">День 2</div>
+    <div class="dt">Спина <span style="color:#C9A84C">· Приоритет</span></div>
+    <div class="badges"><span class="badge gold">Спина</span><span class="badge">Грудь</span><span class="badge">Трицепс</span></div>
+  </div>
+  <div class="sec">
+    <div class="blk"><div class="bl">Блок 1 · Спина + Грудь</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">1A</div><div class="em">
+        <div class="en">Подтягивания</div>
+        <div class="ps"><span class="p hi">4 × 11</span><span class="p hi">RIR 0</span><span class="p">Отдых 1–2 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Широчайшие · Верхняя спина</div>
+        <div style="font-size:9px;color:#333;font-style:italic;margin-top:3px">с весом / с резиной — по уровню</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему</div><div class="et">Ширина + контроль + высокий нейральный выход</div></div>
+        <div class="en2"><div class="el">Паринг</div><div class="et">Антагонист к жиму → баланс и плотность тренировки</div></div>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="eh"><div class="ei">1B</div><div class="em">
+        <div class="en">Жим штанги лёжа</div>
+        <div class="ps"><span class="p hi">4 × 6–10</span><span class="p">Отдых 2 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Грудь · Трицепс</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему</div><div class="et">Тяга ↔ жим = баланс и плотность</div></div>
+        <div class="en2"><div class="el">Эффект</div><div class="et">Одна мышца отдыхает пока работает противоположная</div></div>
+      </div>
+    </div>
+    <div class="blk"><div class="bl">Блок 2 · Объём спины</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">2A</div><div class="em">
+        <div class="en">Тяга гантели в наклоне на скамье</div>
+        <div class="ps"><span class="p hi">3 × 8–11</span><span class="p">Отдых ~1 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Середина спины · Широчайшие</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Техника</div><div class="et">Грудь на скамье, локти близко к корпусу</div></div>
+        <div class="en2"><div class="el">Почему</div><div class="et">Чистая нагрузка на середину спины</div></div>
+      </div>
+    </div>
+    <div class="blk"><div class="bl">Блок 3 · Грудь + Толщина спины</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">3A</div><div class="em">
+        <div class="en">Жим гантелей на наклонной скамье</div>
+        <div class="ps"><span class="p hi">3 × 8–11</span><span class="p">Отдых ~1 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Верхняя грудь</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему</div><div class="et">Верхняя грудь + стабильность. Та же скамья — лёгкий переход</div></div>
+        <div class="en2"><div class="el">Угол</div><div class="et">Другой вектор нагрузки vs горизонтальный жим</div></div>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="eh"><div class="ei">3B</div><div class="em">
+        <div class="en">Тяга блока узким хватом</div>
+        <div class="ps"><span class="p hi">3 × 8–11</span><span class="p">Отдых ~1 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Середина спины · Ромбовидные</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему</div><div class="et">Толщина спины — дополнительный объём</div></div>
+        <div class="en2"><div class="el">Фокус</div><div class="et">Другой хват — другой стимул</div></div>
+      </div>
+    </div>
+    <div class="blk"><div class="bl">Блок 4 · Трицепс</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">4</div><div class="em">
+        <div class="en">Французский жим стоя — нижний блок</div>
+        <div class="ps"><span class="p hi">4 × 11–14</span><span class="p">Отдых ~1 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Длинная головка трицепса</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему</div><div class="et">Финальный финишер для трицепса</div></div>
+        <div class="en2"><div class="el">Положение</div><div class="et">Над головой — максимальное растяжение длинной головки</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- A2 · ПЛЕЧИ -->
+<div id="a2" class="pg">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="dn">День 4</div>
+    <div class="dt">Плечи <span style="color:#C9A84C">· Приоритет</span></div>
+    <div class="badges"><span class="badge gold">Плечи</span><span class="badge">Ноги</span><span class="badge">Ягодицы</span><span class="badge">Бицепс</span></div>
+  </div>
+  <div class="sec">
+    <div class="blk"><div class="bl">Блок 1 · Ноги + Плечи</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">1A</div><div class="em">
+        <div class="en">Жим ногами в тренажёре</div>
+        <div class="ps"><span class="p hi">3 × 16</span><span class="p hi">RIR 0–1</span><span class="p">Отдых 1–2 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Квадрицепс · Ягодицы</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Техника</div><div class="et">Полная амплитуда, контроль коленей</div></div>
+        <div class="en2"><div class="el">Почему</div><div class="et">Больше объёма при меньшей нагрузке на ЦНС</div></div>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="eh"><div class="ei">1B</div><div class="em">
+        <div class="en">Жим в тренажёре на плечи</div>
+        <div class="ps"><span class="p hi">3 × 11</span><span class="p hi">RIR 1–2</span><span class="p">Отдых 1–2 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Передняя дельта · Боковая дельта</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему</div><div class="et">Тренажёр устойчивее — позволяет сделать больше повторений</div></div>
+        <div class="en2"><div class="el">Эффект</div><div class="et">Стабильность и контроль → качественный объём</div></div>
+      </div>
+    </div>
+    <div class="blk"><div class="bl">Блок 2 · Объём ног + Кабельные дельты</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">2A</div><div class="em">
+        <div class="en">Выпады (статичные / ходьба)</div>
+        <div class="ps"><span class="p hi">2 × 20/нога</span><span class="p">Отдых 2+ мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Квадрицепс · Ягодицы · Баланс</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Техника</div><div class="et">Достаточно широкий шаг, корпус стабилен</div></div>
+        <div class="en2"><div class="el">Почему</div><div class="et">Баланс, ягодицы, координация</div></div>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="eh"><div class="ei">2B</div><div class="em">
+        <div class="en">Разведения и тяга к лицу на блоке</div>
+        <div class="ps"><span class="p hi">3 × 10/10+10/10</span><span class="p">Отдых ~1 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Боковая дельта · Задняя дельта</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему</div><div class="et">Постоянное натяжение vs гантели</div></div>
+        <div class="en2"><div class="el">Польза</div><div class="et">Безопасная изоляция задней и боковой дельты</div></div>
+      </div>
+    </div>
+    <div class="blk"><div class="bl">Блок 3 · Ягодицы + Бицепс</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">3A</div><div class="em">
+        <div class="en">Ягодичный мост / Тяга бедрами</div>
+        <div class="ps"><span class="p hi">3 × 11–14</span><span class="p">Отдых 2+ мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Ягодицы</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Техника</div><div class="et">1 сек пауза наверху, подбородок прижат</div></div>
+        <div class="en2"><div class="el">Почему</div><div class="et">Акцент на ягодицы (часто недогружены при приседе)</div></div>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="eh"><div class="ei">3B</div><div class="em">
+        <div class="en">Подъём на бицепс с гантелями (дроп-сет)</div>
+        <div class="ps"><span class="p hi">5 × 16→9</span><span class="p">По ощущениям</span></div>
+        <div class="mchip"><div class="mdot"></div>Бицепс</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему 5 подходов</div><div class="et">Единственное упражнение на бицепс — максимальный пампинг</div></div>
+        <div class="en2"><div class="el">Метод</div><div class="et">Увеличивай вес + уменьшай повторения каждый подход</div></div>
+      </div>
+    </div>
+    <div class="fin">
+      <div class="ft">Финишер (опционально)</div>
+      <div class="fi"><span>Скручивания или Планка</span><span class="fn">3×15–20</span></div>
+      <div class="fi"><span>Запрыгивания на тумбу</span><span class="fn">2–3×8</span></div>
+      <div class="fi"><span>Ротации плеч</span><span class="fn">2×15–20</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- B2 · ГРУДЬ -->
+<div id="b2" class="pg">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="dn">День 5</div>
+    <div class="dt">Грудь <span style="color:#C9A84C">· Приоритет</span></div>
+    <div class="badges"><span class="badge gold">Грудь</span><span class="badge">Спина</span><span class="badge">Трицепс</span></div>
+  </div>
+  <div class="sec">
+    <div class="blk"><div class="bl">Блок 1 · Грудь + Спина</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">1A</div><div class="em">
+        <div class="en">Жим в тренажёре горизонтально</div>
+        <div class="ps"><span class="p hi">4 × 9–11</span><span class="p">Отдых 1–2 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Грудь · Трицепс</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему</div><div class="et">Тяга ↔ жим = баланс и плотность тренировки</div></div>
+        <div class="en2"><div class="el">Эффект</div><div class="et">Одна мышца отдыхает пока работает противоположная</div></div>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="eh"><div class="ei">1B</div><div class="em">
+        <div class="en">Тяга верхнего блока</div>
+        <div class="ps"><span class="p hi">4 × 9–11</span><span class="p hi">RIR 1–2</span><span class="p">Отдых 2–3 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Широчайшие · Верхняя спина</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему</div><div class="et">Ширина + контроль + высокий нейральный выход</div></div>
+        <div class="en2"><div class="el">Польза</div><div class="et">Отличный вариант для ощущения и сокращения спины</div></div>
+      </div>
+    </div>
+    <div class="blk"><div class="bl">Блок 2 · Угол груди + Толщина спины</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">2A</div><div class="em">
+        <div class="en">Жим гантелей узким хватом на наклонной</div>
+        <div class="ps"><span class="p hi">3 × 9–11</span><span class="p">Отдых 1–2 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Верхняя грудь · Трицепс</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему</div><div class="et">Верхняя грудь + стабильность + другой угол</div></div>
+        <div class="en2"><div class="el">Отличие</div><div class="et">Свободный вес — другой характер нагрузки vs тренажёр</div></div>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="eh"><div class="ei">2B</div><div class="em">
+        <div class="en">Тяга гантели в наклоне на скамье</div>
+        <div class="ps"><span class="p hi">4 × 9–11</span><span class="p">Отдых 1–2 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Середина спины</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Техника</div><div class="et">Грудь на скамье, без читинга</div></div>
+        <div class="en2"><div class="el">Почему</div><div class="et">Чистая нагрузка на середину спины</div></div>
+      </div>
+    </div>
+    <div class="blk"><div class="bl">Блок 3 · Финишер груди + Трицепс</div><div class="bline"></div></div>
+    <div class="ec">
+      <div class="eh"><div class="ei">3A</div><div class="em">
+        <div class="en">Сведения в тренажёре (Pec Deck)</div>
+        <div class="ps"><span class="p hi">5 × 16→9</span><span class="p">Отдых 1–2 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Грудь (акцент на растяжение)</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему 5 подходов</div><div class="et">Единственное упражнение с акцентом на растяжение груди</div></div>
+        <div class="en2"><div class="el">Метод</div><div class="et">Увеличивай вес + уменьшай повторения каждый подход</div></div>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="eh"><div class="ei">3B</div><div class="em">
+        <div class="en">Разгибание одной рукой над головой на блоке</div>
+        <div class="ps"><span class="p hi">3 × 9–11</span><span class="p">Отдых 1–2 мин</span></div>
+        <div class="mchip"><div class="mdot"></div>Длинная головка трицепса</div>
+        <div class="done-wrap" onclick="tog(this)"><div class="done-box"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="done-lbl">Выполнено</span></div>
+      </div></div>
+      <div class="ef">
+        <div class="en2"><div class="el">Почему</div><div class="et">Уже нагружен в жимах → финальный финишер</div></div>
+        <div class="en2"><div class="el">Угол</div><div class="et">Полностью отличается от предыдущих вариаций</div></div>
+      </div>
+    </div>
+    <div class="ibox" style="margin:12px 0 24px;text-align:center">
+      <div class="ibox-t">Периодизация</div>
+      <div class="ibox-b">Система рассчитана на <strong style="color:#AAA">8-недельный цикл</strong>. Каждый цикл — новый уровень.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id,el,idx){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.t').forEach(t=>t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  el.classList.add('on');
+  document.getElementById('pbar').style.width=(idx/5*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function tog(wrap){
+  wrap.querySelector('.done-box').classList.toggle('checked');
+}
+</script>
+</body>
+</html>
